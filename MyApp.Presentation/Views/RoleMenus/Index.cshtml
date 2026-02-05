@@ -1,0 +1,20 @@
+@model IReadOnlyList<MyApp.Application.DTOs.RoleDto>
+
+<h2>Role Menus</h2>
+<table class="table">
+    <thead>
+        <tr>
+            <th>Role</th>
+            <th>Actions</th>
+        </tr>
+    </thead>
+    <tbody>
+    @foreach (var role in Model)
+    {
+        <tr>
+            <td>@role.Name</td>
+            <td><a href="/RoleMenus/Edit/@role.Id">Assign Menus</a></td>
+        </tr>
+    }
+    </tbody>
+</table>

@@ -1,0 +1,26 @@
+@model IReadOnlyList<MyApp.Application.DTOs.RoleDto>
+
+<h2>Roles</h2>
+<a class="btn" href="/Roles/Create">New Role</a>
+<table class="table">
+    <thead>
+        <tr>
+            <th>Name</th>
+            <th>Actions</th>
+        </tr>
+    </thead>
+    <tbody>
+    @foreach (var role in Model)
+    {
+        <tr>
+            <td>@role.Name</td>
+            <td>
+                <a href="/Roles/Edit/@role.Id">Edit</a>
+                <form method="post" action="/Roles/Delete/@role.Id" class="inline">
+                    <button type="submit">Delete</button>
+                </form>
+            </td>
+        </tr>
+    }
+    </tbody>
+</table>

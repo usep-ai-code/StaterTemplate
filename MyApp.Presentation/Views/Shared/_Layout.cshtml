@@ -1,0 +1,45 @@
+@using MyApp.Application.Interfaces
+@inject IMenuAccessService MenuAccessService
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>MyApp</title>
+    <link rel="stylesheet" href="~/css/site.css" />
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+</head>
+<body>
+    <div class="layout">
+        <header class="topbar">
+            <div class="brand">MyApp Admin</div>
+            <div class="user-actions">
+                @if (User?.Identity?.IsAuthenticated ?? false)
+                {
+                    <form method="post" action="/Account/Logout">
+                        <button type="submit" class="btn">Logout</button>
+                    </form>
+                }
+            </div>
+        </header>
+        <div class="content">
+            <aside class="sidebar">
+                <ul class="menu">
+                    @if (User?.Identity?.IsAuthenticated ?? false)
+                    {
+                        var userId = User.FindFirst("sub")?.Value ?? User.FindFirst(System.Security.Claims.ClaimTypes.NameIdentifier)?.Value ?? string.Empty;
+                        var menus = await MenuAccessService.GetMenusForUserAsync(userId);
+                        foreach (var menu in menus)
+                        {
+                            <li><a href="@menu.Url">@menu.Name</a></li>
+                        }
+                    }
+                </ul>
+            </aside>
+            <main class="main-content">
+                @RenderBody()
+            </main>
+        </div>
+    </div>
+</body>
+</html>

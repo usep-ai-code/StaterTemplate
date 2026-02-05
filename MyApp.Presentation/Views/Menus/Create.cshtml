@@ -1,0 +1,16 @@
+@model MyApp.Presentation.Models.MenuEditViewModel
+
+<h2>Create Menu</h2>
+<form method="post" class="form">
+    <label>Name</label>
+    <input name="Name" value="@Model.Name" />
+    <label>Url</label>
+    <input name="Url" value="@Model.Url" />
+    <label>Permission</label>
+    <input name="Permission" value="@Model.Permission" />
+    <label>Sort Order</label>
+    <input name="SortOrder" type="number" value="@Model.SortOrder" />
+    <label>Enabled</label>
+    <input type="checkbox" name="IsEnabled" value="true" @(Model.IsEnabled ? "checked" : "") />
+    <button type="submit" class="btn">Save</button>
+</form>

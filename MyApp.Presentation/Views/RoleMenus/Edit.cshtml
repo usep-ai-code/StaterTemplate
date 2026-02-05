@@ -1,0 +1,22 @@
+@model MyApp.Presentation.Models.RoleMenuEditViewModel
+
+<h2>Assign Menus to @Model.RoleName</h2>
+<form method="post" class="form">
+    <input type="hidden" name="RoleId" value="@Model.RoleId" />
+    <input type="hidden" name="RoleName" value="@Model.RoleName" />
+    <div class="checkbox-group">
+        @for (var i = 0; i < Model.Assignments.Count; i++)
+        {
+            <div>
+                <input type="hidden" name="Assignments[@i].MenuId" value="@Model.Assignments[i].MenuId" />
+                <input type="hidden" name="Assignments[@i].Name" value="@Model.Assignments[i].Name" />
+                <input type="hidden" name="Assignments[@i].Permission" value="@Model.Assignments[i].Permission" />
+                <label>
+                    <input type="checkbox" name="Assignments[@i].Assigned" value="true" @(Model.Assignments[i].Assigned ? "checked" : "") />
+                    @Model.Assignments[i].Name (@Model.Assignments[i].Permission)
+                </label>
+            </div>
+        }
+    </div>
+    <button type="submit" class="btn">Save</button>
+</form>

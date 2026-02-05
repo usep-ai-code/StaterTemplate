@@ -1,0 +1,14 @@
+@model MyApp.Presentation.Models.LoginViewModel
+
+<h2>Login</h2>
+<form method="post" class="form">
+    <label>Username</label>
+    <input type="text" name="UserName" value="@Model.UserName" />
+    <label>Password</label>
+    <input type="password" name="Password" />
+    <button type="submit" class="btn">Login</button>
+</form>
+@if (!ViewData.ModelState.IsValid)
+{
+    <div class="validation">Invalid login attempt.</div>
+}
