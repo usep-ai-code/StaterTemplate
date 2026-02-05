@@ -1,0 +1,30 @@
+@model IReadOnlyList<MyApp.Application.DTOs.UserDto>
+
+<h2>Users</h2>
+<a class="btn" href="/Users/Create">New User</a>
+<table class="table">
+    <thead>
+        <tr>
+            <th>Username</th>
+            <th>Email</th>
+            <th>Email Confirmed</th>
+            <th>Actions</th>
+        </tr>
+    </thead>
+    <tbody>
+    @foreach (var user in Model)
+    {
+        <tr>
+            <td>@user.UserName</td>
+            <td>@user.Email</td>
+            <td>@user.EmailConfirmed</td>
+            <td>
+                <a href="/Users/Edit/@user.Id">Edit</a>
+                <form method="post" action="/Users/Delete/@user.Id" class="inline">
+                    <button type="submit">Delete</button>
+                </form>
+            </td>
+        </tr>
+    }
+    </tbody>
+</table>
